@@ -81,6 +81,12 @@ Nối cáp USB giữa PC và box, sau đó chạy (truyền USB ADB serial):
 
 Tool sẽ kiểm tra checksum SHA-256 của `km2_dtbo_a_wifi_fix.img`, đưa máy vào `fastbootd`, xác nhận `unlocked: yes`, flash vào `dtbo_<slot>` và tự động khởi động lại Android.
 
+## Cập nhật OTA mới của MECOOL về sau
+
+- Đa số bản cập nhật do MECOOL phát hành là **full OTA** (ghi đè toàn bộ phân vùng sang slot còn lại), nên vẫn có thể cập nhật OTA bình thường.
+- Nếu sau khi lên bản OTA mới mà WiFi vẫn chưa hoạt động trở lại, hãy chạy lại `05_FLASH_WIFI_FIX.bat` để áp dụng bản vá cho slot đang hoạt động mới.
+- Trong trường hợp hiếm gặp một bản OTA nhỏ (incremental OTA) báo lỗi lệch hash ở phân vùng `dtbo`, bạn có thể flash trả lại ảnh `dtbo` gốc của `C1.3.5_20261111` qua `fastbootd` trước khi cập nhật (cắm tạm cáp LAN trong lúc chạy OTA), sau đó flash lại bản vá nếu cần.
+
 ## Build lại Helper APK (tùy chọn)
 
 Repo đã kèm sẵn [KM2_ATV14_Unlock_Helper.apk](materialized/KM2_ATV14_Unlock_Helper.apk) và checksum `.sha256`. Nếu muốn tự build lại từ mã nguồn Java:
