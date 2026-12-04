@@ -1,5 +1,7 @@
 # MECOOL KM2 Plus Deluxe Android 14 — Bootloader Unlock & WiFi Fix
 
+[Tiếng Việt](README.md) | [English](README.en.md)
+
 Công cụ mở khóa bootloader (persistent) và vá lỗi mất WiFi trên **MECOOL KM2 Plus Deluxe** chạy **Android 14** (`HP4423-STRONG` / `YYC`, firmware `C1.3.5_20261111` hoặc tương đương).
 
 ## Bối cảnh
