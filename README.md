@@ -2,6 +2,12 @@
 
 Công cụ mở khóa bootloader (persistent) và vá lỗi mất WiFi trên **MECOOL KM2 Plus Deluxe** chạy **Android 14** (`HP4423-STRONG` / `YYC`, firmware `C1.3.5_20261111` hoặc tương đương).
 
+## Bối cảnh
+
+Sau khi cập nhật OTA lên bản `C1.3.5_20261111`, nhiều người dùng MECOOL KM2 Plus Deluxe gặp tình trạng mất hoàn toàn WiFi. Rất nhiều trường hợp tìm kiếm firmware Android 14 trước đó để flash lại, nhưng MECOOL đã gỡ bỏ toàn bộ các bản firmware cũ từng chia sẻ trên trang chủ.
+
+Thiết bị dùng để nghiên cứu và kiểm chứng công cụ này là máy của một khách hàng gửi sửa do vị trí lắp đặt không thể kéo dây LAN, khiến box gần như không thể sử dụng trong khi chưa rõ khi nào MECOOL mới phát hành OTA khắc phục. Bộ công cụ và bản vá `dtbo` dưới đây được tạo ra để giải quyết trực tiếp lỗi này ngay trên firmware `C1.3.5_20261111`.
+
 ## Nguyên nhân lỗi mất WiFi sau OTA Android 14
 
 Trên firmware Android 14 (`C1.3.5_20261111`), module kernel `aml_smmu.ko` đọc hai thuộc tính 64-bit (`u64`) là `swiotlb-size` và `atomic-size` từ node `/reserved-memory/linux,pcie_dma_ops` trong Device Tree. DTB mặc định của bản cập nhật thiếu hai thuộc tính này nên `aml_smmu` báo lỗi `-22` và không khởi tạo được vùng nhớ DMA bảo vệ (`80 MiB` tại `0x7a000000`).
