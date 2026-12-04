@@ -1,0 +1,8 @@
+# Build outputs and local signing keys
+android-client/out/
+android-client/signing/
+
+# Logs and local backups
+*.log
+live-backups/
+.DS_Store
