@@ -86,3 +86,10 @@ Repo đã kèm sẵn [KM2_ATV14_Unlock_Helper.apk](materialized/KM2_ATV14_Unlock
 ## Phạm vi áp dụng
 
 Chỉ dùng cho **MECOOL KM2 Plus Deluxe** (`HP4423-STRONG` / `YYC`, Android 14 / SDK 34). Không dùng cho các model khác.
+
+## Credits & License
+
+- **Unlock architecture:** Dựa trên quy trình mở khóa bootloader persistent qua Amlogic `ISystemControl` HAL (`factory_flag=unlock`, `ubootenv.var.lock=10100000`) từ dự án `LEAP_S1_ATV14_Unlock`.
+- **Platform-Tools:** `adb.exe`, `fastboot.exe` và các thư viện đi kèm trong `resources/adb/` thuộc **Google Android SDK Platform-Tools** (xem [resources/adb/NOTICE.txt](resources/adb/NOTICE.txt)).
+- **License:** Phần script và mã nguồn công cụ trong repo phát hành theo [LICENSE](LICENSE) (MIT License), sử dụng theo nguyên trạng (*as-is*), người dùng tự chịu trách nhiệm khi thao tác trên thiết bị.
+
