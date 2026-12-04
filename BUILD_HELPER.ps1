@@ -68,7 +68,7 @@ try {
 }
 & $ZipAlign -f 4 $Unsigned $Aligned
 if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
-& $ApkSigner sign --ks $Keystore --ks-type PKCS12 --ks-key-alias leaps1atv14 `
+& $ApkSigner sign --ks $Keystore --ks-type PKCS12 --ks-key-alias km2atv14 `
     --ks-pass 'pass:changeit' --key-pass 'pass:changeit' --out $Signed $Aligned
 if ($LASTEXITCODE -ne 0) { throw 'apksigner sign failed' }
 & $ApkSigner verify --verbose $Signed

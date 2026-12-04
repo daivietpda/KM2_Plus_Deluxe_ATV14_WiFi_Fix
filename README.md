@@ -80,7 +80,7 @@ Tool sẽ kiểm tra checksum SHA-256 của `km2_dtbo_a_wifi_fix.img`, đưa má
 Repo đã kèm sẵn [KM2_ATV14_Unlock_Helper.apk](materialized/KM2_ATV14_Unlock_Helper.apk) và checksum `.sha256`. Nếu muốn tự build lại từ mã nguồn Java:
 
 1. Cài đặt Android SDK Platform 35, Build-Tools `35.0.1` và JDK.
-2. Tạo keystore PKCS12 tại `android-client\signing\km2-atv14-local.p12` (alias `leaps1atv14`, password `changeit`).
+2. Tạo keystore PKCS12 tại `android-client\signing\km2-atv14-local.p12` (alias `km2atv14`, password `changeit`).
 3. Chạy `BUILD_HELPER.bat`.
 
 ## Phạm vi áp dụng
@@ -89,7 +89,7 @@ Chỉ dùng cho **MECOOL KM2 Plus Deluxe** (`HP4423-STRONG` / `YYC`, Android 14 
 
 ## Credits & License
 
-- **Unlock architecture:** Dựa trên quy trình mở khóa bootloader persistent qua Amlogic `ISystemControl` HAL (`factory_flag=unlock`, `ubootenv.var.lock=10100000`) từ dự án `LEAP_S1_ATV14_Unlock`.
+- **Unlock mechanism:** Mở khóa bootloader persistent thông qua Amlogic `ISystemControl` HAL (`factory_flag=unlock`, `ubootenv.var.lock=10100000`).
 - **Platform-Tools:** `adb.exe`, `fastboot.exe` và các thư viện đi kèm trong `resources/adb/` thuộc **Google Android SDK Platform-Tools** (xem [resources/adb/NOTICE.txt](resources/adb/NOTICE.txt)).
 - **License:** Phần script và mã nguồn công cụ trong repo phát hành theo [LICENSE](LICENSE) (MIT License), sử dụng theo nguyên trạng (*as-is*), người dùng tự chịu trách nhiệm khi thao tác trên thiết bị.
 
