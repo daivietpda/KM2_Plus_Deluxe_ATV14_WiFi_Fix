@@ -24,9 +24,9 @@ Bản vá [km2_dtbo_a_wifi_fix.img](materialized/km2_dtbo_a_wifi_fix.img) bổ s
 ## Chuẩn bị
 
 1. Sao lưu dữ liệu cá nhân. Bước áp dụng unlock sẽ yêu cầu **Factory data reset** trên màn hình TV.
-2. Bật **Tùy chọn nhà phát triển**, **Gỡ lỗi USB** và **Mở khóa OEM** trong Cài đặt Android.
-3. Nối cáp USB dữ liệu giữa PC và cổng USB OTG của box (cần thiết cho bước `05_FLASH_WIFI_FIX.bat` qua `fastbootd`, hoặc kết nối ADB qua LAN cho các bước `01`–`04`).
-4. Lấy serial của box bằng `adb shell getprop ro.serialno`.
+2. Cắm sẵn cáp USB dữ liệu từ PC vào **cổng USB cạnh khe thẻ nhớ** của box ngay từ đầu để Windows nhận diện ADB ngay khi bạn bật gỡ lỗi USB (cổng này cũng dùng cho `fastbootd` ở bước `05_FLASH_WIFI_FIX.bat`).
+3. Bật **Tùy chọn nhà phát triển**, **Gỡ lỗi USB** và **Mở khóa OEM** trong Cài đặt Android, rồi chấp nhận hộp thoại cho phép gỡ lỗi USB trên màn hình TV.
+4. Lấy serial của box bằng `adb shell getprop ro.serialno` (hoặc `adb devices`).
 
 ## Quy trình thực hiện
 

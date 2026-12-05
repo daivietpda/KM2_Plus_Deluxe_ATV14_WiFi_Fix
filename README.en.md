@@ -24,9 +24,9 @@ The [km2_dtbo_a_wifi_fix.img](materialized/km2_dtbo_a_wifi_fix.img) patch adds a
 ## Prerequisites
 
 1. Back up your personal data. Applying the bootloader unlock requires a **Factory data reset** on the TV screen.
-2. Enable **Developer options**, **USB debugging**, and **OEM unlocking** in Android Settings.
-3. Connect a USB data cable between your PC and the box's USB OTG port (required for `05_FLASH_WIFI_FIX.bat` via `fastbootd`; steps `01`–`04` work over LAN ADB or USB ADB).
-4. Note your device serial via `adb shell getprop ro.serialno`.
+2. Connect a USB data cable from your PC to the **USB port next to the microSD card slot** right from the start so your PC detects USB debugging as soon as it is enabled (this same port is also required for `fastbootd` in `05_FLASH_WIFI_FIX.bat`).
+3. Enable **Developer options**, **USB debugging**, and **OEM unlocking** in Android Settings, then accept the USB debugging authorization prompt on the TV screen.
+4. Note your device serial via `adb shell getprop ro.serialno` (or `adb devices`).
 
 ## Usage
 
