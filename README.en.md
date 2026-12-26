@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | [English](README.en.md)
 
-Persistent bootloader unlock tool and WiFi fix for **MECOOL KM2 Plus Deluxe** running **Android 14** (`HP4423-STRONG` / `YYC`, firmware `C1.3.5_20261111` or equivalent).
+Persistent bootloader unlock tool and WiFi fix for **MECOOL KM2 Plus Deluxe** running **Android 14** (`HP4423-STRONG` / `YYC` or `HP4414-MECOOL` / `YYC`, firmware `C1.3.5_20261111` or equivalent).
 
 ## Background
 
@@ -83,6 +83,17 @@ Connect the USB cable between your PC and the box, then run (using the USB ADB s
 
 The tool verifies the SHA-256 checksum of `km2_dtbo_a_wifi_fix.img`, reboots into `fastbootd`, confirms `unlocked: yes`, flashes `dtbo_<slot>`, and reboots into Android.
 
+## Troubleshooting
+
+### Box running the `HP4414-MECOOL` firmware
+Some KM2 Plus Deluxe units end up on the full Google-hosted OTA `C1.3.5_20261111` with fingerprint `MECOOL/HP4414-MECOOL/YYC` (for example after recovering from a bootloop). The tool accepts this product name, but only if the box has about 4 GB of RAM, because the same firmware is used by the non-Deluxe KM2 Plus (2 GB), which this patch does not support.
+
+### Windows does not detect the box over USB
+Use a USB-A to USB-A data connection to the port next to the microSD slot, on a rear USB port of the PC (no hub, not the PC's USB-C port with an A-to-C cable). If Windows still shows no device at all, the box port may be in host mode (`otg_device=0`). Booting once with a FAT32 USB stick containing `skyworth/factory_mode/uboot/check_udisk.cfg` with the single line `boot_mode="pc burning"` (stick in the other USB port) switched the port to device mode (`otg_device=1`). Remove the stick once Android has started. The mode persisted across normal reboots.
+
+### Step 05 cannot find the box in `fastbootd`
+If `fastboot devices` is empty while the TV shows the fastbootd screen, install the Google USB Driver (https://developer.android.com/studio/run/win-usb) so Windows shows "Android Bootloader Interface", then run step 05 again. You can leave fastbootd with "Reboot system now".
+
 ## Future MECOOL OTA Updates
 
 - Most MECOOL OTA releases are **full OTAs** (writing full partition images to the inactive slot), so normal OTA updates should continue to work.
@@ -99,7 +110,11 @@ The repository includes a prebuilt [KM2_ATV14_Unlock_Helper.apk](materialized/KM
 
 ## Scope
 
-Strictly for **MECOOL KM2 Plus Deluxe** (`HP4423-STRONG` / `YYC`, Android 14 / SDK 34). Do not use on other models.
+Strictly for **MECOOL KM2 Plus Deluxe** (Android 14 / SDK 34):
+- `HP4423-STRONG` / `YYC`.
+- `HP4414-MECOOL` / `YYC`: KM2 Plus Deluxe reinstalled with the full Google-hosted OTA `C1.3.5_20261111` (fingerprint `MECOOL/HP4414-MECOOL/YYC`), verified by RAM size.
+
+Do not use on other models, including the non-Deluxe KM2 Plus (2 GB).
 
 ## Credits & License
 

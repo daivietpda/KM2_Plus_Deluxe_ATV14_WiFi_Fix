@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | [English](README.en.md)
 
-Công cụ mở khóa bootloader (persistent) và vá lỗi mất WiFi trên **MECOOL KM2 Plus Deluxe** chạy **Android 14** (`HP4423-STRONG` / `YYC`, firmware `C1.3.5_20261111` hoặc tương đương).
+Công cụ mở khóa bootloader (persistent) và vá lỗi mất WiFi trên **MECOOL KM2 Plus Deluxe** chạy **Android 14** (`HP4423-STRONG` / `YYC` hoặc `HP4414-MECOOL` / `YYC`, firmware `C1.3.5_20261111` hoặc tương đương).
 
 ## Bối cảnh
 
@@ -83,6 +83,17 @@ Nối cáp USB giữa PC và box, sau đó chạy (truyền USB ADB serial):
 
 Tool sẽ kiểm tra checksum SHA-256 của `km2_dtbo_a_wifi_fix.img`, đưa máy vào `fastbootd`, xác nhận `unlocked: yes`, flash vào `dtbo_<slot>` và tự động khởi động lại Android.
 
+## Khắc phục sự cố
+
+### Box chạy firmware `HP4414-MECOOL`
+Một số KM2 Plus Deluxe đang chạy bản OTA đầy đủ `C1.3.5_20261111` do Google phân phối, với fingerprint `MECOOL/HP4414-MECOOL/YYC` (ví dụ sau khi cứu box khỏi lỗi bootloop). Công cụ chấp nhận tên sản phẩm này nhưng chỉ khi box có khoảng 4 GB RAM, vì KM2 Plus thường (2 GB) cũng dùng firmware này và bản vá không hỗ trợ dòng đó.
+
+### Windows không nhận box qua USB
+Dùng kết nối dữ liệu USB-A sang USB-A vào cổng cạnh khe microSD, cắm vào cổng USB phía sau PC (không qua hub, không dùng cổng USB-C của PC với cáp A-C). Nếu Windows vẫn không thấy thiết bị nào, cổng của box có thể đang ở chế độ host (`otg_device=0`). Khởi động box một lần với USB FAT32 chứa `skyworth/factory_mode/uboot/check_udisk.cfg` có duy nhất dòng `boot_mode="pc burning"` (USB cắm ở cổng còn lại) sẽ chuyển cổng sang chế độ device (`otg_device=1`). Rút USB sau khi Android đã khởi động. Chế độ này vẫn giữ sau các lần khởi động lại bình thường.
+
+### Bước 05 không tìm thấy box trong `fastbootd`
+Nếu `fastboot devices` trống trong khi TV đang hiển thị màn hình fastbootd, hãy cài Google USB Driver (https://developer.android.com/studio/run/win-usb) để Windows hiện "Android Bootloader Interface", rồi chạy lại bước 05. Có thể thoát fastbootd bằng "Reboot system now".
+
 ## Cập nhật OTA mới của MECOOL về sau
 
 - Đa số bản cập nhật do MECOOL phát hành là **full OTA** (ghi đè toàn bộ phân vùng sang slot còn lại), nên vẫn có thể cập nhật OTA bình thường.
@@ -99,7 +110,11 @@ Repo đã kèm sẵn [KM2_ATV14_Unlock_Helper.apk](materialized/KM2_ATV14_Unlock
 
 ## Phạm vi áp dụng
 
-Chỉ dùng cho **MECOOL KM2 Plus Deluxe** (`HP4423-STRONG` / `YYC`, Android 14 / SDK 34). Không dùng cho các model khác.
+Chỉ dùng cho **MECOOL KM2 Plus Deluxe** (Android 14 / SDK 34):
+- `HP4423-STRONG` / `YYC`.
+- `HP4414-MECOOL` / `YYC`: KM2 Plus Deluxe đã cài lại bằng bản OTA đầy đủ `C1.3.5_20261111` do Google phân phối (fingerprint `MECOOL/HP4414-MECOOL/YYC`), được xác minh qua dung lượng RAM.
+
+Không dùng cho các model khác, kể cả KM2 Plus thường (2 GB).
 
 ## Credits & License
 
