@@ -110,8 +110,18 @@ function Assert-Device {
     $serial = Get-Prop 'ro.serialno'
 
     if ($model -notmatch '(?i)(4K Android TV Box|KM2)' -or
-            $product -ne 'HP4423-STRONG' -or $device -ne 'YYC') {
+            $product -notin @('HP4423-STRONG', 'HP4414-MECOOL') -or $device -ne 'YYC') {
         Fail "Sai thiet bi: model='$model', product='$product', device='$device'."
+    }
+    if ($product -eq 'HP4414-MECOOL') {
+        $memInfo = (Adb-Device shell cat /proc/meminfo).Output
+        if ($memInfo -notmatch '(?m)^MemTotal:\s+(\d+)\s+kB') {
+            Fail "Khong doc duoc MemTotal tu /proc/meminfo; khong the xac nhan box la KM2 Plus Deluxe."
+        }
+        $memTotalKb = [long]$Matches[1]
+        if ($memTotalKb -lt 3000000) {
+            Fail "RAM khong du: MemTotal=$memTotalKb kB (can it nhat 3000000 kB). Firmware HP4414-MECOOL cung dung cho KM2 Plus thuong (2 GB), ban va nay khong ap dung cho dong do."
+        }
     }
     if ($release -ne '14' -or $sdk -ne '34') {
         Fail "Tool chi danh cho Android 14 (SDK 34); hien tai release='$release', sdk='$sdk'."
@@ -120,7 +130,7 @@ function Assert-Device {
         Fail "Serial Android khong khop: expected='$ExpectedSerial', actual='$serial'."
     }
 
-    Write-Host "Validated KM2 Plus Deluxe ATV14: model=$model, product=$product, device=$device, serial=$serial"
+    Write-Host "Validated KM2 Plus Deluxe ATV14 ($product): model=$model, device=$device, serial=$serial"
     return [pscustomobject]@{ Model = $model; Product = $product; Device = $device; Serial = $serial }
 }
 
